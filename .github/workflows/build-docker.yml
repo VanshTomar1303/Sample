@@ -1,0 +1,31 @@
+name: Build Docker Image & Export TAR
+
+on:
+  push:
+    branches:
+      - main  # runs only when deployment branch is updated
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Build Docker image
+        run: |
+          docker build -t myapp:latest .
+
+      - name: Save image as TAR file
+        run: |
+          docker save myapp:latest -o myapp-image.tar
+
+      - name: Upload TAR file as artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: docker-image-tar
+          path: myapp-image.tar
