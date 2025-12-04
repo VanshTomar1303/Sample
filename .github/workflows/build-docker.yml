@@ -25,7 +25,7 @@ jobs:
           docker save myapp:latest -o myapp-image.tar
 
       - name: Upload TAR file as artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: docker-image-tar
           path: myapp-image.tar
